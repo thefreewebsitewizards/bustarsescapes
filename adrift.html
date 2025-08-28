@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrift - Eureka Escapes, Cornwall | Bustar's Escapes</title>
+    <link rel="stylesheet" href="/styyle.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .review-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('/images/adrift.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            width: 100%;
+        }
+        
+        .review-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            color: #e0e0e0;
+        }
+        
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .review-rating-large {
+            font-size: 1.5rem;
+        }
+        
+        .review-rating-large i {
+            color: #ffd700;
+            margin-right: 5px;
+        }
+        
+        .review-details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding-top: 15px;
+        }
+        
+        .detail-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .review-text {
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .review-text h3 {
+            color: #ffffff;
+            margin: 30px 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        .review-text p {
+            margin-bottom: 20px;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .pros, .cons {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 8px;
+        }
+        
+        .pros h4 {
+            color: #4ade80;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cons h4 {
+            color: #f87171;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pros ul, .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .pros li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+            font-weight: bold;
+        }
+        
+        .cons li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #f87171;
+            font-weight: bold;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(0);
+        }
+        
+        .back-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            border-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        .highlight-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid #3b82f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #93c5fd;
+        }
+        
+        .highlight-box h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #60a5fa;
+        }
+        
+        @media (max-width: 768px) {
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .review-meta {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="/images/logo.png" alt="Bustar's Escapes" class="logo-img">
+            </div>
+            <div class="nav-links">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#reviews" class="nav-link">Reviews</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search this page...">
+                    <button class="search-btn" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Review Hero -->
+        <section class="review-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Adrift</h1>
+            <p class="hero-subtitle">Eureka Escapes, Cornwall</p>
+            <div class="hero-meta" style="background: none; border: none; backdrop-filter: none;">
+                <div class="hero-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span style="margin-left: 10px; color: #ffffff;">1/5 Stars</span>
+                </div>
+                <div class="hero-date">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Reviewed: August 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-content">
+        
+        <div class="highlight-box">
+            <h4><i class="fas fa-exclamation-triangle"></i> Quick Take</h4>
+            <p>A disappointing maritime escape room experience that lacks coherence and clarity, leaving even experienced players confused and frustrated throughout.</p>
+        </div>
+
+        <div class="review-details" style="background: none; padding-top: 0; margin-top: 40px;">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">Eureka Escapes, Cornwall</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Theme</div>
+                    <div class="detail-value">Maritime/Survival</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Team Size</div>
+                    <div class="detail-value">4 Players</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Duration</div>
+                    <div class="detail-value">60 Minutes</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Difficulty</div>
+                    <div class="detail-value">High (unclear puzzles)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Price</div>
+                    <div class="detail-value">Standard Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-text">
+            <h3>The Maritime Premise</h3>
+            <p>Adrift promises to immerse you in a maritime survival scenario, where you find yourself stranded and must work together to escape your predicament. The concept has potential, drawing on the universal fear of being lost at sea and the need for resourcefulness in desperate situations.</p>
+            
+            <h3>Initial Impressions</h3>
+            <p>Upon entering, the room does create an initially immersive environment that captures the maritime theme effectively. The set design shows promise, and you can sense the effort put into creating an authentic nautical atmosphere that should transport you away from the everyday world.</p>
+            
+            <h3>Where It All Goes Wrong</h3>
+            <p>Unfortunately, any positive first impressions quickly dissolve as the experience progresses. The room's fundamental flaw lies in its complete lack of coherence. Puzzles feel disconnected from both the theme and each other, creating a disjointed experience that breaks immersion at every turn.</p>
+            
+            <p>The transition between areas is particularly jarring, with abrupt changes that feel more like moving between different rooms than progressing through a cohesive narrative. Most damaging to the experience are the glimpses of the street visible from certain areas, completely shattering any illusion of being adrift at sea.</p>
+            
+            <h3>Puzzle Design Issues</h3>
+            <p>The puzzles themselves present the biggest challenge to enjoyment. Rather than being cleverly difficult, they veer into the realm of obscurity and poor design. Even experienced escape room enthusiasts will find themselves confused by the lack of logical progression and unclear objectives.</p>
+            
+            <p>Our team of four, despite our collective experience with escape rooms, found ourselves requiring hints for nearly every puzzle. This wasn't due to the puzzles being particularly clever or challenging, but rather because they lacked the clear logic and coherent design that makes good escape room puzzles satisfying to solve.</p>
+            
+            <h3>Universal Frustration</h3>
+            <p>What's particularly telling about this experience is that our confusion and frustration wasn't limited to one or two team members. All four of us, spanning different ages, backgrounds, and puzzle-solving approaches, shared the same sentiment of bewilderment throughout the experience.</p>
+            
+            <p>In a well-designed escape room, different team members typically excel at different types of challenges, creating a balanced and engaging experience for everyone. In Adrift, the universal confusion suggests fundamental design flaws rather than simply challenging puzzles.</p>
+        </div>
+
+        <div class="pros-cons">
+            <div class="pros">
+                <h4><i class="fas fa-thumbs-up"></i> What Worked</h4>
+                <ul>
+                    <li>Initially immersive maritime environment</li>
+                    <li>Promising thematic concept</li>
+                    <li>Authentic nautical atmosphere setup</li>
+                </ul>
+            </div>
+            <div class="cons">
+                <h4><i class="fas fa-thumbs-down"></i> What Didn't Work</h4>
+                <ul>
+                    <li>Complete lack of puzzle coherence</li>
+                    <li>Jarring and abrupt area transitions</li>
+                    <li>Street visibility destroying immersion</li>
+                    <li>Obscure and poorly designed puzzles</li>
+                    <li>Required hints for nearly every challenge</li>
+                    <li>Universal team confusion and frustration</li>
+                    <li>Disconnected narrative progression</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Final Assessment</h3>
+            <p>Adrift represents a significant missed opportunity in escape room design. While the maritime theme has inherent appeal and the initial setup shows promise, the execution falls far short of creating an engaging or coherent experience.</p>
+            
+            <p>The fundamental issues with puzzle design and narrative coherence make this room frustrating rather than challenging. When an entire team of experienced players requires hints for nearly every puzzle, it indicates design problems rather than clever difficulty.</p>
+            
+            <p>The breaking of immersion through poor area transitions and visible street views compounds these issues, making it impossible to maintain the suspension of disbelief necessary for a truly engaging escape room experience.</p>
+            
+            <p>At the time of this review, the location was in transition with new ownership. One can only hope that future iterations of this room will address these fundamental design flaws and create the engaging maritime adventure that the concept deserves.</p>
+            
+            <p><strong>Not recommended for:</strong> Anyone seeking a coherent, well-designed escape room experience. The universal confusion and frustration make this unsuitable for both beginners and experienced players alike.</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; margin-bottom: 40px;">
+            <a href="index.html#reviews" class="hero-cta" style="display: inline-block; color: #ffffff; border: 2px solid #ffffff; padding: 15px 30px; text-decoration: none; font-size: 18px; font-weight: bold; border-radius: 50px; position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
+                Back to Reviews
+            </a>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 James Bustars. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="footer-text" style="margin-top: 10px;">
+                Made by <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAafOn1JUKdOmB9D5TzpYSgEOZ2dmYwSz0W0YsdQSg-SFR-VOcGainYGF7iQB-g_aem_NEGxnvSJGLjSA6GMV3Wlng" target="_blank" style="color: #ffffff; text-decoration: underline;">The Free Website Wizards</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

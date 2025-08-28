@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation Blacksheep Review - Bustar's Escapes</title>
+    <link rel="stylesheet" href="/styyle.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .review-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('/images/operation blacksheep.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            width: 100%;
+        }
+        
+        .review-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            color: #e0e0e0;
+        }
+        
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .review-rating-large {
+            font-size: 1.5rem;
+        }
+        
+        .review-rating-large i {
+            color: #ffd700;
+            margin-right: 5px;
+        }
+        
+        .review-details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding-top: 15px;
+        }
+        
+        .detail-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .review-text {
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .review-text h3 {
+            color: #ffffff;
+            margin: 30px 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        .review-text p {
+            margin-bottom: 20px;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .pros, .cons {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 8px;
+        }
+        
+        .pros h4 {
+            color: #4ade80;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cons h4 {
+            color: #f87171;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pros ul, .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .pros li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+            font-weight: bold;
+        }
+        
+        .cons li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #f87171;
+            font-weight: bold;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(0);
+        }
+        
+        .back-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            border-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        .highlight-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid #3b82f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #93c5fd;
+        }
+        
+        .highlight-box h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #60a5fa;
+        }
+        
+        @media (max-width: 768px) {
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .review-meta {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="/images/logo.png" alt="Bustar's Escapes" class="logo-img">
+                </div>
+            <div class="nav-links">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#reviews" class="nav-link">Reviews</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search this page...">
+                    <button class="search-btn" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Review Hero -->
+        <section class="review-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Operation Blacksheep</h1>
+            <p class="hero-subtitle">Cluequest, London</p>
+            <div class="hero-meta" style="background: none; border: none; backdrop-filter: none;">
+                <div class="hero-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span style="margin-left: 10px; color: #ffffff;">3/5 Stars</span>
+                </div>
+                <div class="hero-date">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Reviewed: August 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-content">
+        
+        <div class="highlight-box">
+            <h4><i class="fas fa-lightbulb"></i> Quick Take</h4>
+            <p>A solid spy-themed escape room with creative puzzles and good production values, but falls short of delivering the climactic finale you'd expect from a high-stakes mission.</p>
+        </div>
+        
+        <div class="review-details" style="background: none; padding-top: 0; margin-top: 40px;">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">Cluequest London</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Theme</div>
+                    <div class="detail-value">Spy/Espionage</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Team Size</div>
+                    <div class="detail-value">3-6 Players</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Duration</div>
+                    <div class="detail-value">60 Minutes</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Difficulty</div>
+                    <div class="detail-value">4/5</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Price</div>
+                    <div class="detail-value">£28-35pp</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Mission Briefing</h3>
+            <p>Operation Blacksheep puts you in the shoes of elite secret agents tasked with infiltrating a rogue operative's hideout. Your mission: uncover classified intelligence and prevent a catastrophic security breach. The premise is compelling and immediately draws you into the world of international espionage.</p>
+            
+            <h3>The Experience</h3>
+            <p>From the moment you enter the briefing room, Cluequest does an excellent job of immersing you in the spy theme. The pre-game briefing is delivered with appropriate gravitas, and you genuinely feel like you're about to embark on a dangerous mission. The attention to detail in the mission dossier and props is commendable.</p>
+            
+            <p>The room itself is well-designed with multiple areas that feel authentic to the spy genre. You'll find yourself navigating through what appears to be a sophisticated safe house, complete with hidden compartments, surveillance equipment, and the kind of high-tech gadgetry you'd expect from a modern espionage thriller.</p>
+            
+            <h3>Puzzle Design & Innovation</h3>
+            <p>This is where Operation Blacksheep truly shines. The puzzles are creative, varied, and perfectly integrated into the spy theme. You'll encounter everything from code-breaking challenges to physical manipulation puzzles that require genuine teamwork and communication.</p>
+            
+            <p>What sets this room apart is the use of technology. Several puzzles incorporate digital elements and interactive displays that feel cutting-edge and appropriate for a modern spy operation. The difficulty curve is well-balanced, starting with accessible challenges and building to more complex multi-step problems.</p>
+            
+            <p>One particularly memorable puzzle involves coordinating between team members in different areas of the room, creating genuine tension and requiring clear communication under pressure – exactly what you'd expect from a spy mission.</p>
+            
+            <h3>Production Values</h3>
+            <p>Cluequest has invested heavily in the production quality of this room. The set design is impressive, with attention to detail that extends to every prop and piece of furniture. The lighting and sound design effectively support the atmosphere, creating tension without being overwhelming.</p>
+            
+            <p>The technology integration is seamless, with digital displays and interactive elements that feel like natural parts of the environment rather than obvious game mechanics. This level of polish helps maintain immersion throughout the experience.</p>
+            
+            <h3>Team Dynamics</h3>
+            <p>Operation Blacksheep is designed to encourage collaboration and plays to different team members' strengths. Some puzzles require logical thinking, others need keen observation skills, and several demand effective communication and coordination. This variety ensures that everyone in your team will have moments to contribute meaningfully.</p>
+            
+            <p>The room works well for teams of 4-5 players, providing enough parallel challenges to keep everyone engaged without feeling overcrowded. Smaller teams might find some of the coordination-based puzzles more challenging, while larger teams could feel like some members are left out of certain solutions.</p>
+            
+            <h3>The Climax Issue</h3>
+            <p>Unfortunately, this is where Operation Blacksheep stumbles. After building excellent tension and momentum throughout the experience, the finale feels somewhat anticlimactic. For a spy mission that promises high stakes and dramatic revelations, the ending lacks the punch you'd expect.</p>
+            
+            <p>The final challenge, while clever, doesn't provide the satisfying resolution that the build-up deserves. It feels more like the end of a puzzle sequence rather than the culmination of a dangerous espionage operation. This is particularly disappointing given how well the room establishes its premise and maintains engagement throughout the majority of the experience.</p>
+            
+            <h3>Game Master Support</h3>
+            <p>Our game master was professional and provided hints that felt appropriate to the spy theme. They managed to give guidance without breaking character or immersion, often delivering clues through the room's communication systems in a way that felt like support from headquarters.</p>
+        </div>
+        
+        <div class="pros-cons">
+            <div class="pros">
+                <h4><i class="fas fa-thumbs-up"></i> Mission Strengths</h4>
+                <ul>
+                    <li>Excellent puzzle variety and creativity</li>
+                    <li>High production values and attention to detail</li>
+                    <li>Effective use of technology and interactive elements</li>
+                    <li>Strong team coordination challenges</li>
+                    <li>Immersive spy theme and atmosphere</li>
+                    <li>Well-balanced difficulty progression</li>
+                    <li>Professional game master support</li>
+                </ul>
+            </div>
+            <div class="cons">
+                <h4><i class="fas fa-thumbs-down"></i> Mission Weaknesses</h4>
+                <ul>
+                    <li>Anticlimactic ending that doesn't match the build-up</li>
+                    <li>Some puzzles may be too complex for casual players</li>
+                    <li>Limited replay value once solutions are known</li>
+                    <li>Certain coordination puzzles can be frustrating if communication breaks down</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Final Assessment</h3>
+            <p>Operation Blacksheep is a well-crafted escape room that excels in most areas but falls short of greatness due to its disappointing conclusion. The puzzle design is genuinely innovative, the production values are top-notch, and the spy theme is executed with impressive attention to detail.</p>
+            
+            <p>For most of the experience, you'll feel like genuine secret agents working against the clock to prevent disaster. The teamwork elements are particularly strong, and the variety of challenges ensures that the experience remains engaging throughout.</p>
+            
+            <p>However, the weak ending prevents this from being a truly memorable experience. After investing in the story and working through increasingly complex challenges, the finale feels like a missed opportunity to deliver the dramatic payoff that the setup promises.</p>
+            
+            <p>Despite this significant flaw, Operation Blacksheep remains a solid choice for teams looking for a challenging, well-produced escape room experience. The journey is enjoyable even if the destination is somewhat disappointing.</p>
+            
+            <p><strong>Recommended for:</strong> Experienced escape room enthusiasts, teams of 4-5 players who enjoy puzzle variety, and groups looking for a high-production spy-themed experience. Best suited for players who prioritize clever puzzles over dramatic storytelling.</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; margin-bottom: 40px;">
+            <a href="index.html#reviews" class="hero-cta" style="display: inline-block; color: #ffffff; border: 2px solid #ffffff; padding: 15px 30px; text-decoration: none; font-size: 18px; font-weight: bold; border-radius: 50px; position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
+                Back to Reviews
+            </a>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 James Bustars. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="footer-text" style="margin-top: 10px;">
+                Made by <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAafOn1JUKdOmB9D5TzpYSgEOZ2dmYwSz0W0YsdQSg-SFR-VOcGainYGF7iQB-g_aem_NEGxnvSJGLjSA6GMV3Wlng" target="_blank" style="color: #ffffff; text-decoration: underline;">The Free Website Wizards</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

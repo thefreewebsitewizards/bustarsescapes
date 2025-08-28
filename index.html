@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bustar's Escapes - Escape Room Reviews</title>
+    <link rel="stylesheet" href="/styyle.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="home-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="/images/logo.png" alt="Bustar's Escapes" class="logo-img">
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search this page...">
+                    <button class="search-btn" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BUSTAR'S ESCAPES</h1>
+            <p class="hero-subtitle">Discover The Best Escape Room Adventures with James Bustars</p>
+            <a href="#reviews" class="hero-cta">View Our Reviews →</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About James Bustars</h2>
+            <p class="about-text">
+                Welcome to Bustar's Escapes! I'm James Bustars, a passionate escape room enthusiast with over 5 years of experience exploring the most thrilling and challenging escape rooms across London and beyond. From spine-chilling horror experiences to mind-bending puzzles, I've tested them all. My mission is to help fellow adventurers discover the best escape room experiences through honest, detailed reviews that highlight what makes each room special.
+            </p>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Escape Room Reviews</h2>
+            
+            <!-- Review Tabs -->
+            <div class="review-tabs">
+                <button class="tab-btn active" data-category="all">All</button>
+                <button class="tab-btn" data-category="horror">Horror</button>
+                <button class="tab-btn" data-category="mystery">Mystery</button>
+                <button class="tab-btn" data-category="adventure">Adventure</button>
+            </div>
+
+            <!-- Review List -->
+            <div class="review-list">
+                <div class="review-item" data-category="horror">
+                    <div class="review-thumbnail">
+                        <img src="images/haunted.jpg" alt="The Haunted Toy Store" loading="lazy">
+                    </div>
+                    <div class="review-content">
+                        <h3 class="review-title">The Haunted Toy Store – No Escape London</h3>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="review-excerpt">Immersive theming, eerie atmosphere, standout host performance. This horror escape room delivers genuine scares with clever puzzles that perfectly complement the creepy toy store setting.</p>
+                        <a href="haunted-toy-store.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <div class="review-item" data-category="adventure">
+                    <div class="review-thumbnail">
+                        <img src="images/operation blacksheep.jpg" alt="Operation Blacksheep" loading="lazy">
+                    </div>
+                    <div class="review-content">
+                        <h3 class="review-title">Operation Blacksheep – Cluequest London</h3>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="review-excerpt">Creative puzzles but lacked climactic ending. While the military theme is well-executed and the technology integration impressive, the finale feels somewhat anticlimactic.</p>
+                        <a href="operation-blacksheep.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <div class="review-item" data-category="mystery">
+                    <div class="review-thumbnail">
+                        <img src="images/escpae hunt.jpg" alt="Witch Way Out" loading="lazy">
+                    </div>
+                    <div class="review-content">
+                        <h3 class="review-title">Witch Way Out – Dreadlock Escapes Cornwall</h3>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-excerpt">Magical atmosphere with brilliant puzzle design. This witch-themed escape room combines stunning visuals with challenging but fair puzzles that create an unforgettable experience.</p>
+                        <a href="witch-way-out.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <div class="review-item" data-category="adventure">
+                    <div class="review-thumbnail">
+                        <img src="images/mummy.jpg" alt="The Mummy" loading="lazy">
+                    </div>
+                    <div class="review-content">
+                        <h3 class="review-title">The Mummy 2 – Realmz Perth</h3>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="review-excerpt">Epic adventure with impressive set design. The Egyptian tomb setting is incredibly detailed, though some puzzles could benefit from clearer instructions.</p>
+                        <a href="the-mummy-2.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <div class="review-item" data-category="mystery">
+                    <div class="review-thumbnail">
+                        <img src="images/adrift.jpg" alt="Adrift" loading="lazy">
+                    </div>
+                    <div class="review-content">
+                        <h3 class="review-title">Adrift – Eureka Escapes Cornwall</h3>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="review-excerpt">Immersive space station experience with innovative puzzles. The zero-gravity theme is brilliantly executed with creative use of lighting and sound design.</p>
+                        <a href="adrift.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="contact-text">
+                For questions or collaborations, email <a href="mailto:contact@bustarsescapes.com" class="contact-email">contact@bustarsescapes.com</a>.
+            </p>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 James Bustars. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="footer-text" style="margin-top: 10px;">
+                Made by <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAafOn1JUKdOmB9D5TzpYSgEOZ2dmYwSz0W0YsdQSg-SFR-VOcGainYGF7iQB-g_aem_NEGxnvSJGLjSA6GMV3Wlng" target="_blank" style="color: #ffffff; text-decoration: underline;">The Free Website Wizards</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

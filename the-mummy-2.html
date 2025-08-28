@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mummy 2 - Realmz, Perth | Bustar's Escapes</title>
+    <link rel="stylesheet" href="/styyle.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .review-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('/images/mummy.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            width: 100%;
+        }
+
+        .review-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            color: #e0e0e0;
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .review-rating-large {
+            font-size: 1.5rem;
+        }
+        
+        .review-rating-large i {
+            color: #ffd700;
+            margin-right: 5px;
+        }
+        
+        .review-details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding-top: 15px;
+        }
+        
+        .detail-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .review-text {
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .review-text h3 {
+            color: #ffffff;
+            margin: 30px 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        .review-text p {
+            margin-bottom: 20px;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .pros, .cons {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 8px;
+        }
+        
+        .pros h4 {
+            color: #4ade80;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cons h4 {
+            color: #f87171;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pros ul, .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .pros li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+            font-weight: bold;
+        }
+        
+        .cons li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .scare-warning {
+            background: rgba(255, 87, 87, 0.1);
+            border: 1px solid #f87171;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #f87171;
+        }
+        
+        .scare-warning h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(0);
+        }
+        
+        .back-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            border-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+
+
+        @media (max-width: 768px) {
+            .review-title {
+                font-size: 2rem;
+            }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="/images/logo.png" alt="Bustar's Escapes" class="logo-img">
+            </div>
+            <div class="nav-links">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#reviews" class="nav-link">Reviews</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search this page...">
+                    <button class="search-btn" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Review Hero -->
+        <section class="review-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">The Mummy 2</h1>
+            <p class="hero-subtitle">Realmz, Perth</p>
+            <div class="hero-meta" style="background: none; border: none; backdrop-filter: none;">
+                <div class="hero-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span style="margin-left: 10px; color: #ffffff;">2/5 Stars</span>
+                </div>
+                <div class="hero-date">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Reviewed: August 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-content">
+        
+        <div class="review-details" style="background: none; padding-top: 0; margin-top: 40px;">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">Realmz Perth</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Theme</div>
+                    <div class="detail-value">Adventure/Egyptian</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Team Size</div>
+                    <div class="detail-value">2-6 Players</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Duration</div>
+                    <div class="detail-value">60 Minutes</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Difficulty</div>
+                    <div class="detail-value">3/5</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Price</div>
+                    <div class="detail-value">$35-45pp</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Overview</h3>
+            <p>My experience with "The Mummy 2" at Realmz Perth left me quite disappointed. It felt as if the room was hastily put together, lacking the polish I anticipated. Although there were some impressive puzzles at the outset, the overall execution fell short.</p>
+            
+            <h3>Initial Impressions</h3>
+            <p>The initial intrigue stemmed from promising theming that set the stage. However, the room's cramped nature became evident with our team of four, leading to discomfort. The pre-show music setup was a nice touch, but the speakers in the office hindered our ability to hear clearly.</p>
+            
+            <h3>Puzzle Design & Execution</h3>
+            <p>Furthermore, the room failed to engage one of our teammates, a newcomer to escape rooms. The lack of clarity in the puzzles left them confused, detracting from the usual appeal that entices newcomers to embrace escape rooms.</p>
+            
+            <h3>Production Quality & Technical Issues</h3>
+            <p>Inside the room, the absence of backing music was conspicuous, reducing the ambiance that could have enhanced the experience. The confined space, particularly with a team of four, hindered our enjoyment. I had hoped for a more captivating atmosphere and a sense of "WOW" that was unfortunately missing.</p>
+        </div>
+        
+        <div class="pros-cons">
+            <div class="pros">
+                <h4><i class="fas fa-thumbs-up"></i> What We Liked</h4>
+                <ul>
+                    <li>Some impressive initial puzzles</li>
+                    <li>Decent theming concept</li>
+                    <li>Pre-show music setup was atmospheric</li>
+                </ul>
+            </div>
+            <div class="cons">
+                <h4><i class="fas fa-thumbs-down"></i> Areas for Improvement</h4>
+                <ul>
+                    <li>Cramped space uncomfortable for larger teams</li>
+                    <li>Audio issues throughout the experience</li>
+                    <li>Lack of background music reduced atmosphere</li>
+                    <li>Puzzles lacked clarity, especially for newcomers</li>
+                    <li>Overall execution felt rushed and unpolished</li>
+                    <li>Failed to create engaging experience for all team members</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Final Verdict</h3>
+            <p>In summary, "The Mummy 2" was marked by initial promise but ultimately fell flat. The cramped space, audio issues, and absence of an immersive factor contributed to a disappointing overall experience that even left a newcomer unimpressed.</p>
+            
+            <p><strong>Recommended for:</strong> Only for completionist escape room enthusiasts. Not recommended for newcomers or teams larger than 3 players.</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; margin-bottom: 40px;">
+            <a href="index.html#reviews" class="hero-cta" style="display: inline-block; color: #ffffff; border: 2px solid #ffffff; padding: 15px 30px; text-decoration: none; font-size: 18px; font-weight: bold; border-radius: 50px; position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
+                Back to Reviews
+            </a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 James Bustars. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="footer-text" style="margin-top: 10px;">
+                Made by <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAafOn1JUKdOmB9D5TzpYSgEOZ2dmYwSz0W0YsdQSg-SFR-VOcGainYGF7iQB-g_aem_NEGxnvSJGLjSA6GMV3Wlng" target="_blank" style="color: #ffffff; text-decoration: underline;">The Free Website Wizards</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Witch Way Out Review - Bustar's Escapes</title>
+    <link rel="stylesheet" href="/styyle.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .review-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                        url('/images/escpae hunt.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            width: 100%;
+        }
+        
+        .review-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            color: #e0e0e0;
+        }
+        
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .review-rating-large {
+            font-size: 1.5rem;
+        }
+        
+        .review-rating-large i {
+            color: #ffd700;
+            margin-right: 5px;
+        }
+        
+        .review-details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding-top: 15px;
+        }
+        
+        .detail-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .review-text {
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .review-text h3 {
+            color: #ffffff;
+            margin: 30px 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        .review-text p {
+            margin-bottom: 20px;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .pros, .cons {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 8px;
+        }
+        
+        .pros h4 {
+            color: #4ade80;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cons h4 {
+            color: #f87171;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pros ul, .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .pros li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+            font-weight: bold;
+        }
+        
+        .cons li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #f87171;
+            font-weight: bold;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(0);
+        }
+        
+        .back-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            border-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .review-meta {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="/images/logo.png" alt="Bustar's Escapes" class="logo-img">
+                </div>
+            <div class="nav-links">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#reviews" class="nav-link">Reviews</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search this page...">
+                    <button class="search-btn" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Review Hero -->
+        <section class="review-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Witch Way Out</h1>
+            <p class="hero-subtitle">Dreadlock Escapes, Cornwall</p>
+            <div class="hero-meta" style="background: none; border: none; backdrop-filter: none;">
+                <div class="hero-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span style="margin-left: 10px; color: #ffffff;">5/5 Stars</span>
+                </div>
+                <div class="hero-date">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Reviewed: August 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-content">
+        
+        <div class="review-details" style="background: none; padding-top: 0; margin-top: 40px;">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">Dreadlock Escapes, Cornwall</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Theme</div>
+                    <div class="detail-value">Mystery/Magic</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Team Size</div>
+                    <div class="detail-value">2-6 Players</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Duration</div>
+                    <div class="detail-value">60 Minutes</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Difficulty</div>
+                    <div class="detail-value">4/5</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Price</div>
+                    <div class="detail-value">£28-35pp</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Overview</h3>
+            <p>"Witch Way Out" at Dreadlocked Escapes was undoubtedly a remarkable escape room, and my experience with it left a profound impression. The hosts were genuinely passionate, infusing their enthusiasm into every aspect of the adventure. Their commitment to creating an unforgettable experience was palpable, setting an incredible tone right from the beginning.</p>
+            
+            <h3>The Experience</h3>
+            <p>The room itself was a testament to exceptional theming. It was astonishing to discover such a phenomenally themed escape room tucked away in a Cornwall holiday park. The immersive cabin-in-the-woods setting defied expectations, transporting me seamlessly into a world of adventure. Despite its remote location, the attention to detail and craftsmanship were beyond impressive.</p>
+            
+            <h3>Puzzles & Challenges</h3>
+            <p>Throughout the room, the puzzles showcased creativity and fun. Each puzzle was carefully designed, demonstrating logical connections that made the gameplay engaging and satisfying. The incorporation of jump scares added an element of surprise and excitement, enhancing the overall thrill.</p>
+            
+            <h3>Atmosphere & Immersion</h3>
+            <p>The cabin atmosphere was consistently immersive from the moment I stepped in until the final moments. Every detail, from the room design to the thematic elements, was executed flawlessly, contributing to an experience that felt truly authentic.</p>
+        </div>
+        
+        <div class="pros-cons">
+            <div class="pros">
+                <h4><i class="fas fa-thumbs-up"></i> What We Loved</h4>
+                <ul>
+                    <li>Phenomenal theming that defies expectations</li>
+                    <li>Passionate and dedicated hosts</li>
+                    <li>Exceptional puzzle design with logical flow</li>
+                    <li>Perfect balance of scares and adventure</li>
+                    <li>Immersive cabin-in-the-woods atmosphere</li>
+                    <li>Creative use of technology</li>
+                    <li>Outstanding attention to detail</li>
+                    <li>Memorable jump scares that enhance the experience</li>
+                </ul>
+            </div>
+            <div class="cons">
+                <h4><i class="fas fa-thumbs-down"></i> Minor Drawbacks</h4>
+                <ul>
+                    <li>Remote location may be challenging for some to reach</li>
+                    <li>High expectations set may be difficult to match elsewhere</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Final Verdict</h3>
+            <p>In conclusion, "Witch Way Out" was a standout escape room in the UK. The passionate hosts, clever puzzle design, and meticulous theming came together to create an adventure that exceeded expectations. Dreadlocked Escapes has crafted a top-tier escape room that undeniably makes its mark, offering an unforgettable journey that will resonate with me for a long time.</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; margin-bottom: 40px;">
+            <a href="index.html#reviews" class="hero-cta" style="display: inline-block; color: #ffffff; border: 2px solid #ffffff; padding: 15px 30px; text-decoration: none; font-size: 18px; font-weight: bold; border-radius: 50px; position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
+                Back to Reviews
+            </a>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 James Bustars. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="footer-text" style="margin-top: 10px;">
+                Made by <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAafOn1JUKdOmB9D5TzpYSgEOZ2dmYwSz0W0YsdQSg-SFR-VOcGainYGF7iQB-g_aem_NEGxnvSJGLjSA6GMV3Wlng" target="_blank" style="color: #ffffff; text-decoration: underline;">The Free Website Wizards</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

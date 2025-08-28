@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Haunted Toy Store Review - Bustar's Escapes</title>
+    <link rel="stylesheet" href="/styyle.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .review-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('/images/haunted.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            width: 100%;
+        }
+        
+        .review-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            color: #e0e0e0;
+        }
+        
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .review-rating-large {
+            font-size: 1.5rem;
+        }
+        
+        .review-rating-large i {
+            color: #ffd700;
+            margin-right: 5px;
+        }
+        
+        .review-details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding-top: 15px;
+        }
+        
+        .detail-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .review-text {
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .review-text h3 {
+            color: #ffffff;
+            margin: 30px 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        .review-text p {
+            margin-bottom: 20px;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .pros, .cons {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 8px;
+        }
+        
+        .pros h4 {
+            color: #4ade80;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cons h4 {
+            color: #f87171;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pros ul, .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .pros li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+            font-weight: bold;
+        }
+        
+        .cons li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #f87171;
+            font-weight: bold;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(0);
+        }
+        
+        .back-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            border-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        .scare-warning {
+            background: rgba(255, 87, 87, 0.1);
+            border: 1px solid #f87171;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #f87171;
+        }
+        
+        .scare-warning h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .review-meta {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="/images/logo.png" alt="Bustar's Escapes" class="logo-img">
+                </div>
+            <div class="nav-links">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#reviews" class="nav-link">Reviews</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search this page...">
+                    <button class="search-btn" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Review Hero -->
+        <section class="review-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">The Haunted Toy Store</h1>
+            <p class="hero-subtitle">No Escape, London</p>
+            <div class="hero-meta" style="background: none; border: none; backdrop-filter: none;">
+                <div class="hero-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span style="margin-left: 10px; color: #ffffff;">4/5 Stars</span>
+                </div>
+                <div class="hero-date">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Reviewed: August 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-content">
+        
+        <div class="scare-warning">
+            <h4><i class="fas fa-exclamation-triangle"></i> Scare Level Warning</h4>
+            <p>This is a genuine horror experience with jump scares, dark environments, and intense atmospheric elements. Not recommended for children under 16 or those with heart conditions.</p>
+        </div>
+        
+        <div class="review-details" style="background: none; padding-top: 0; margin-top: 40px;">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">No Escape London</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Theme</div>
+                    <div class="detail-value">Horror/Supernatural</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Team Size</div>
+                    <div class="detail-value">2-6 Players</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Duration</div>
+                    <div class="detail-value">60 Minutes</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Difficulty</div>
+                    <div class="detail-value">3/5</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Price</div>
+                    <div class="detail-value">£25-32pp</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Overview</h3>
+            <p>The Haunted Toy Store at No Escape London delivers exactly what it promises: a genuinely terrifying experience that will have you questioning every shadow and sound. This horror escape room masterfully combines atmospheric scares with clever puzzles, creating an experience that's both frightening and intellectually engaging.</p>
+            
+            <h3>The Experience</h3>
+            <p>You and your team find yourselves trapped in an abandoned toy store after hours, where the toys have a sinister life of their own. The backstory involves a mysterious toy maker whose creations harbor dark secrets, and you must uncover the truth while avoiding the malevolent spirits that inhabit the store.</p>
+            
+            <p>From the moment you enter, the atmosphere is oppressive and unsettling. The lighting is deliberately dim, creating deep shadows where anything could be lurking. The sound design is particularly effective, with creaking floorboards, whispered voices, and the occasional mechanical whirring of toys coming to life.</p>
+            
+            <h3>Set Design & Atmosphere</h3>
+            <p>The set design is where this room truly excels. Every inch of the toy store feels authentic and lived-in, from the dusty shelves lined with vintage dolls to the mechanical toys that seem to watch your every move. The attention to detail is remarkable – you'll find yourself examining every corner, both for clues and to ensure nothing is about to jump out at you.</p>
+            
+            <p>The use of practical effects is outstanding. Without spoiling the surprises, I can say that the room employs a perfect mix of traditional scare tactics and modern technology to create moments that will genuinely make you jump.</p>
+            
+            <h3>Puzzles & Gameplay</h3>
+            <p>Despite being a horror room, the puzzles are well-designed and logical. They're integrated seamlessly into the toy store theme, requiring you to interact with various toys and mechanisms to progress. The difficulty is well-balanced – challenging enough to be engaging but not so complex that they detract from the horror experience.</p>
+            
+            <p>What's particularly clever is how the puzzles often require you to venture into the most frightening areas of the room. This creates a constant tension between your desire to solve the challenges and your instinct to avoid the scary elements.</p>
+            
+            <h3>Scares & Horror Elements</h3>
+            <p>The scares in this room are expertly timed and varied. You'll encounter jump scares, psychological horror, and atmospheric tension that builds throughout the experience. The room doesn't rely solely on loud noises and sudden movements – it creates a sense of dread that permeates the entire experience.</p>
+            
+            <p>The actor integration (when present) is exceptional. The performers stay in character and add an extra layer of terror without interfering with puzzle-solving. Their timing is impeccable, appearing at moments when you least expect it.</p>
+            
+            <h3>Game Master & Support</h3>
+            <p>Our game master was excellent at maintaining the horror atmosphere while providing necessary hints. They managed to give guidance without breaking immersion, often delivering clues in character or through the room's existing horror elements.</p>
+        </div>
+        
+        <div class="pros-cons">
+            <div class="pros">
+                <h4><i class="fas fa-thumbs-up"></i> What We Loved</h4>
+                <ul>
+                    <li>Genuinely scary atmosphere that maintains tension throughout</li>
+                    <li>Incredible attention to detail in set design</li>
+                    <li>Perfect balance of scares and puzzle-solving</li>
+                    <li>Excellent use of practical effects and technology</li>
+                    <li>Outstanding actor performances when present</li>
+                    <li>Varied scare tactics that don't become predictable</li>
+                    <li>Immersive sound design and lighting</li>
+                </ul>
+            </div>
+            <div class="cons">
+                <h4><i class="fas fa-thumbs-down"></i> Areas for Improvement</h4>
+                <ul>
+                    <li>Some puzzles can be difficult to see in the dim lighting</li>
+                    <li>May be too intense for some players</li>
+                    <li>One or two jump scares feel slightly predictable</li>
+                    <li>Limited replay value due to scare-dependent experience</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="review-text">
+            <h3>Final Verdict</h3>
+            <p>The Haunted Toy Store is an outstanding horror escape room that successfully delivers genuine scares while maintaining engaging gameplay. It's a perfect choice for horror enthusiasts and groups looking for an adrenaline-pumping experience that goes beyond typical escape room challenges.</p>
+            
+            <p>The room strikes an excellent balance between being terrifying and being solvable. While the horror elements are intense, they never completely overshadow the puzzle-solving aspects, creating a well-rounded experience that satisfies both thrill-seekers and puzzle enthusiasts.</p>
+            
+            <p>If you're looking for a horror escape room that takes its scares seriously while still providing a quality puzzle experience, The Haunted Toy Store should be at the top of your list. Just make sure you're prepared for a genuinely frightening experience.</p>
+            
+            <p><strong>Recommended for:</strong> Horror fans, experienced escape room players, and groups of 3-5 players who aren't easily scared. Not suitable for children or those sensitive to horror elements.</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; margin-bottom: 40px;">
+            <a href="index.html#reviews" class="hero-cta" style="display: inline-block; color: #ffffff; border: 2px solid #ffffff; padding: 15px 30px; text-decoration: none; font-size: 18px; font-weight: bold; border-radius: 50px; position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
+                Back to Reviews
+            </a>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 James Bustars. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="footer-text" style="margin-top: 10px;">
+                Made by <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAafOn1JUKdOmB9D5TzpYSgEOZ2dmYwSz0W0YsdQSg-SFR-VOcGainYGF7iQB-g_aem_NEGxnvSJGLjSA6GMV3Wlng" target="_blank" style="color: #ffffff; text-decoration: underline;">The Free Website Wizards</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
