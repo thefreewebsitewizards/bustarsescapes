@@ -2,11 +2,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all functionality
     initNavigation();
-    initReviewTabs();
+    initLocationFilters();
     initSmoothScrolling();
     initAnimations();
     initSearch();
     initMobileMenu();
+    initClientReviews();
 });
 
 // Navigation functionality
@@ -84,44 +85,136 @@ function initNavigation() {
 }
 
 // Review tabs functionality
-function initReviewTabs() {
-    const tabButtons = document.querySelectorAll('.tab-btn');
+// Review filters functionality (category, country, city)
+function initLocationFilters() {
+    const categoryFilter = document.getElementById('category-filter');
+    const countryFilter = document.getElementById('country-filter');
+    const cityFilter = document.getElementById('city-filter');
+    const clearFiltersBtn = document.getElementById('clear-filters');
     const reviewItems = document.querySelectorAll('.review-item');
     
-    tabButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const category = button.getAttribute('data-category');
-            
-            // Update active tab
-            tabButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-            
-            // Filter reviews with fade animation
-            reviewItems.forEach(item => {
-                const itemCategory = item.getAttribute('data-category');
-                
-                if (category === 'all' || itemCategory === category) {
-                    item.style.opacity = '0';
-                    item.style.transform = 'translateY(20px)';
-                    item.classList.remove('hidden');
-                    
-                    // Fade in animation
-                    setTimeout(() => {
-                        item.style.transition = 'all 0.5s ease';
-                        item.style.opacity = '1';
-                        item.style.transform = 'translateY(0)';
-                    }, 100);
-                } else {
-                    item.style.opacity = '0';
-                    item.style.transform = 'translateY(20px)';
-                    
-                    setTimeout(() => {
-                        item.classList.add('hidden');
-                    }, 300);
-                }
-            });
+    // Store current filters
+    let currentFilters = {
+        category: 'all',
+        country: 'all',
+        city: 'all'
+    };
+    
+    // Category filter change handler
+    if (categoryFilter) {
+        categoryFilter.addEventListener('change', (e) => {
+            currentFilters.category = e.target.value;
+            applyAllFilters();
         });
-    });
+    }
+    
+    // Country filter change handler
+    if (countryFilter) {
+        countryFilter.addEventListener('change', (e) => {
+            currentFilters.country = e.target.value;
+            updateCityOptions();
+            applyAllFilters();
+        });
+    }
+    
+    // City filter change handler
+    if (cityFilter) {
+        cityFilter.addEventListener('change', (e) => {
+            currentFilters.city = e.target.value;
+            applyAllFilters();
+        });
+    }
+    
+    // Clear filters button handler
+    if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', () => {
+            clearAllFilters();
+        });
+    }
+    
+    // Update city options based on selected country
+    function updateCityOptions() {
+        const cityOptions = cityFilter.querySelectorAll('option[data-country]');
+        
+        cityOptions.forEach(option => {
+            if (currentFilters.country === 'all' || option.getAttribute('data-country') === currentFilters.country) {
+                option.style.display = 'block';
+            } else {
+                option.style.display = 'none';
+            }
+        });
+        
+        // Reset city filter if current selection is not valid for selected country
+        if (currentFilters.country !== 'all') {
+            const currentCityOption = cityFilter.querySelector(`option[value="${currentFilters.city}"]`);
+            if (currentCityOption && currentCityOption.getAttribute('data-country') !== currentFilters.country) {
+                currentFilters.city = 'all';
+                cityFilter.value = 'all';
+            }
+        }
+    }
+    
+    // Apply all filters (category, country, city)
+    function applyAllFilters() {
+        reviewItems.forEach(item => {
+            const itemCategory = item.getAttribute('data-category');
+            const itemCountry = item.getAttribute('data-country');
+            const itemCity = item.getAttribute('data-city');
+            
+            const categoryMatch = currentFilters.category === 'all' || itemCategory === currentFilters.category;
+            const countryMatch = currentFilters.country === 'all' || itemCountry === currentFilters.country;
+            const cityMatch = currentFilters.city === 'all' || itemCity === currentFilters.city;
+            
+            if (categoryMatch && countryMatch && cityMatch) {
+                showReviewItem(item);
+            } else {
+                hideReviewItem(item);
+            }
+        });
+    }
+    
+    // Show review item with animation
+    function showReviewItem(item) {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        item.classList.remove('hidden');
+        
+        setTimeout(() => {
+            item.style.transition = 'all 0.5s ease';
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+        }, 100);
+    }
+    
+    // Hide review item with animation
+    function hideReviewItem(item) {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            item.classList.add('hidden');
+        }, 300);
+    }
+    
+    // Clear all filters
+    function clearAllFilters() {
+        currentFilters = {
+            category: 'all',
+            country: 'all',
+            city: 'all'
+        };
+        
+        // Reset UI elements
+        if (categoryFilter) categoryFilter.value = 'all';
+        if (countryFilter) countryFilter.value = 'all';
+        if (cityFilter) cityFilter.value = 'all';
+        
+        // Show all city options
+        updateCityOptions();
+        
+        // Apply filters (show all)
+        applyAllFilters();
+    }
 }
 
 // Smooth scrolling for all anchor links
@@ -620,4 +713,340 @@ function hideSearchResults() {
     if (searchResults) {
         searchResults.style.display = 'none';
     }
+}
+
+// Client Reviews Functionality
+function initClientReviews() {
+    const toggleFormBtn = document.getElementById('toggle-review-form');
+    const reviewForm = document.getElementById('client-review-form');
+    const cancelBtn = document.getElementById('cancel-review');
+    const submitBtn = reviewForm?.querySelector('.submit-btn');
+    
+    if (!toggleFormBtn || !reviewForm) return;
+    
+    // Initialize reviews display
+    loadAndDisplayReviews();
+    
+    // Toggle form visibility
+    toggleFormBtn.addEventListener('click', () => {
+        const isVisible = reviewForm.style.display !== 'none';
+        reviewForm.style.display = isVisible ? 'none' : 'block';
+        toggleFormBtn.innerHTML = isVisible ? 
+            '<i class="fas fa-plus"></i> Add Your Review' : 
+            '<i class="fas fa-minus"></i> Hide Form';
+        
+        if (!isVisible) {
+            reviewForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+    
+    // Cancel form
+    cancelBtn.addEventListener('click', () => {
+        reviewForm.style.display = 'none';
+        toggleFormBtn.innerHTML = '<i class="fas fa-plus"></i> Add Your Review';
+        resetForm();
+    });
+    
+    // Handle form submission
+    reviewForm.addEventListener('submit', handleReviewSubmission);
+    
+    // Star rating functionality
+    initStarRating();
+}
+
+function initStarRating() {
+    const starInputs = document.querySelectorAll('.star-rating input');
+    const starLabels = document.querySelectorAll('.star-rating label');
+    
+    starLabels.forEach((label, index) => {
+        label.addEventListener('mouseenter', () => {
+            highlightStars(starLabels.length - index);
+        });
+        
+        label.addEventListener('mouseleave', () => {
+            const checkedInput = document.querySelector('.star-rating input:checked');
+            const checkedValue = checkedInput ? parseInt(checkedInput.value) : 0;
+            highlightStars(checkedValue);
+        });
+        
+        label.addEventListener('click', () => {
+            const value = starLabels.length - index;
+            const input = document.getElementById(`star${value}`);
+            if (input) {
+                input.checked = true;
+                highlightStars(value);
+            }
+        });
+    });
+}
+
+function highlightStars(rating) {
+    const starLabels = document.querySelectorAll('.star-rating label');
+    starLabels.forEach((label, index) => {
+        const starNumber = starLabels.length - index;
+        if (starNumber <= rating) {
+            label.style.color = '#ffd700';
+            label.style.textShadow = '0 0 10px rgba(255, 215, 0, 0.5)';
+        } else {
+            label.style.color = '#444';
+            label.style.textShadow = 'none';
+        }
+    });
+}
+
+function handleReviewSubmission(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const reviewData = {
+        id: Date.now().toString(),
+        name: formData.get('name'),
+        email: formData.get('email'),
+        roomName: formData.get('roomName'),
+        location: formData.get('location'),
+        category: formData.get('category'),
+        rating: parseInt(formData.get('rating')),
+        reviewText: formData.get('reviewText'),
+        date: new Date().toISOString()
+    };
+    
+    // Validate required fields
+    if (!reviewData.name || !reviewData.roomName || !reviewData.location || !reviewData.rating || !reviewData.reviewText) {
+        showNotification('Please fill in all required fields.', 'error');
+        return;
+    }
+    
+    // Check if this is an edit or new review
+    const editingId = e.target.dataset.editingId;
+    if (editingId) {
+        updateReview(editingId, reviewData);
+    } else {
+        saveReview(reviewData);
+    }
+    
+    // Reset form and hide it
+    resetForm();
+    document.getElementById('client-review-form').style.display = 'none';
+    document.getElementById('toggle-review-form').innerHTML = '<i class="fas fa-plus"></i> Add Your Review';
+    
+    // Reload reviews display
+    loadAndDisplayReviews();
+    
+    showNotification(editingId ? 'Review updated successfully!' : 'Review added successfully!', 'success');
+}
+
+function saveReview(reviewData) {
+    const reviews = getStoredReviews();
+    reviews.push(reviewData);
+    localStorage.setItem('clientReviews', JSON.stringify(reviews));
+}
+
+function updateReview(id, reviewData) {
+    const reviews = getStoredReviews();
+    const index = reviews.findIndex(review => review.id === id);
+    if (index !== -1) {
+        reviews[index] = { ...reviewData, id }; // Keep original ID
+        localStorage.setItem('clientReviews', JSON.stringify(reviews));
+    }
+}
+
+function deleteReview(id) {
+    if (confirm('Are you sure you want to delete this review?')) {
+        const reviews = getStoredReviews();
+        const filteredReviews = reviews.filter(review => review.id !== id);
+        localStorage.setItem('clientReviews', JSON.stringify(filteredReviews));
+        loadAndDisplayReviews();
+        showNotification('Review deleted successfully!', 'success');
+    }
+}
+
+function getStoredReviews() {
+    const stored = localStorage.getItem('clientReviews');
+    return stored ? JSON.parse(stored) : [];
+}
+
+function loadAndDisplayReviews() {
+    const reviews = getStoredReviews();
+    const reviewsList = document.getElementById('client-reviews-list');
+    
+    if (!reviewsList) return;
+    
+    if (reviews.length === 0) {
+        reviewsList.innerHTML = `
+            <div class="no-reviews-message">
+                <i class="fas fa-comments"></i>
+                <p>No community reviews yet. Be the first to share your experience!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    // Sort reviews by date (newest first)
+    reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+    
+    reviewsList.innerHTML = reviews.map(review => createReviewHTML(review)).join('');
+    
+    // Add event listeners for edit and delete buttons
+    reviewsList.querySelectorAll('.edit-review-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const reviewId = e.target.closest('.client-review-item').dataset.reviewId;
+            editReview(reviewId);
+        });
+    });
+    
+    reviewsList.querySelectorAll('.delete-review-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const reviewId = e.target.closest('.client-review-item').dataset.reviewId;
+            deleteReview(reviewId);
+        });
+    });
+}
+
+function createReviewHTML(review) {
+    const date = new Date(review.date);
+    const formattedDate = date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+    
+    const stars = Array.from({ length: 5 }, (_, i) => {
+        return i < review.rating ? 
+            '<i class="fas fa-star"></i>' : 
+            '<i class="far fa-star"></i>';
+    }).join('');
+    
+    return `
+        <div class="client-review-item" data-review-id="${review.id}">
+            <div class="client-review-header">
+                <div class="client-review-info">
+                    <h4>${escapeHtml(review.roomName)}</h4>
+                    <div class="client-review-meta">
+                        <span><i class="fas fa-user"></i> ${escapeHtml(review.name)}</span>
+                        <span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(review.location)}</span>
+                        <span><i class="fas fa-tag"></i> ${escapeHtml(review.category)}</span>
+                    </div>
+                    <div class="client-review-rating">
+                        ${stars}
+                    </div>
+                </div>
+                <div class="client-review-actions">
+                    <button class="edit-review-btn" title="Edit Review">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="delete-review-btn" title="Delete Review">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+            <div class="client-review-text">
+                ${escapeHtml(review.reviewText).replace(/\n/g, '<br>')}
+            </div>
+            <div class="client-review-date">
+                Posted on ${formattedDate}
+            </div>
+        </div>
+    `;
+}
+
+function editReview(id) {
+    const reviews = getStoredReviews();
+    const review = reviews.find(r => r.id === id);
+    
+    if (!review) return;
+    
+    // Populate form with review data
+    document.getElementById('review-name').value = review.name;
+    document.getElementById('review-email').value = review.email || '';
+    document.getElementById('review-room-name').value = review.roomName;
+    document.getElementById('review-location').value = review.location;
+    document.getElementById('review-category').value = review.category;
+    document.getElementById('review-text').value = review.reviewText;
+    
+    // Set star rating
+    const starInput = document.getElementById(`star${review.rating}`);
+    if (starInput) {
+        starInput.checked = true;
+        highlightStars(review.rating);
+    }
+    
+    // Show form and mark as editing
+    const form = document.getElementById('client-review-form');
+    form.style.display = 'block';
+    form.dataset.editingId = id;
+    
+    // Update button text
+    document.getElementById('toggle-review-form').innerHTML = '<i class="fas fa-minus"></i> Hide Form';
+    
+    // Update submit button text
+    const submitBtn = form.querySelector('.submit-btn');
+    submitBtn.innerHTML = '<i class="fas fa-save"></i> Update Review';
+    
+    // Scroll to form
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetForm() {
+    const form = document.getElementById('client-review-form');
+    form.reset();
+    delete form.dataset.editingId;
+    
+    // Reset submit button text
+    const submitBtn = form.querySelector('.submit-btn');
+    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Review';
+    
+    // Reset star rating display
+    highlightStars(0);
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+        <span>${message}</span>
+    `;
+    
+    // Add styles
+    notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 100);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+        notification.style.transform = 'translateX(100%)';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    }, 3000);
 }

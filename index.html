@@ -23,6 +23,7 @@
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#client-reviews" class="nav-link">Your Reviews</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
             <div class="nav-actions">
@@ -63,17 +64,52 @@
         <div class="container">
             <h2 class="section-title">Escape Room Reviews</h2>
             
-            <!-- Review Tabs -->
-            <div class="review-tabs">
-                <button class="tab-btn active" data-category="all">All</button>
-                <button class="tab-btn" data-category="horror">Horror</button>
-                <button class="tab-btn" data-category="mystery">Mystery</button>
-                <button class="tab-btn" data-category="adventure">Adventure</button>
+            <!-- Review Filters -->
+            <div class="review-filters">
+                <div class="filter-group">
+                    <label for="category-filter" class="filter-label">
+                        <i class="fas fa-tags"></i>
+                        Category:
+                    </label>
+                    <select id="category-filter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="horror">Horror</option>
+                        <option value="mystery">Mystery</option>
+                        <option value="adventure">Adventure</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="country-filter" class="filter-label">
+                        <i class="fas fa-globe"></i>
+                        Country:
+                    </label>
+                    <select id="country-filter" class="filter-select">
+                        <option value="all">All Countries</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="Australia">Australia</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="city-filter" class="filter-label">
+                        <i class="fas fa-map-marker-alt"></i>
+                        City:
+                    </label>
+                    <select id="city-filter" class="filter-select">
+                        <option value="all">All Cities</option>
+                        <option value="London" data-country="UK">London</option>
+                        <option value="Cornwall" data-country="UK">Cornwall</option>
+                        <option value="Perth" data-country="Australia">Perth</option>
+                    </select>
+                </div>
+                <button id="clear-filters" class="clear-filters-btn">
+                    <i class="fas fa-times"></i>
+                    Clear Filters
+                </button>
             </div>
 
             <!-- Review List -->
             <div class="review-list">
-                <div class="review-item" data-category="horror">
+                <div class="review-item" data-category="horror" data-country="UK" data-city="London">
                     <div class="review-thumbnail">
                         <img src="images/haunted.jpg" alt="The Haunted Toy Store" loading="lazy">
                     </div>
@@ -91,7 +127,7 @@
                     </div>
                 </div>
 
-                <div class="review-item" data-category="adventure">
+                <div class="review-item" data-category="adventure" data-country="UK" data-city="London">
                     <div class="review-thumbnail">
                         <img src="images/operation blacksheep.jpg" alt="Operation Blacksheep" loading="lazy">
                     </div>
@@ -109,7 +145,7 @@
                     </div>
                 </div>
 
-                <div class="review-item" data-category="mystery">
+                <div class="review-item" data-category="mystery" data-country="UK" data-city="Cornwall">
                     <div class="review-thumbnail">
                         <img src="images/escpae hunt.jpg" alt="Witch Way Out" loading="lazy">
                     </div>
@@ -127,7 +163,7 @@
                     </div>
                 </div>
 
-                <div class="review-item" data-category="adventure">
+                <div class="review-item" data-category="adventure" data-country="Australia" data-city="Perth">
                     <div class="review-thumbnail">
                         <img src="images/mummy.jpg" alt="The Mummy" loading="lazy">
                     </div>
@@ -145,7 +181,7 @@
                     </div>
                 </div>
 
-                <div class="review-item" data-category="mystery">
+                <div class="review-item" data-category="mystery" data-country="UK" data-city="Cornwall">
                     <div class="review-thumbnail">
                         <img src="images/adrift.jpg" alt="Adrift" loading="lazy">
                     </div>
@@ -160,6 +196,122 @@
                         </div>
                         <p class="review-excerpt">Immersive space station experience with innovative puzzles. The zero-gravity theme is brilliantly executed with creative use of lighting and sound design.</p>
                         <a href="adrift.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Reviews Section -->
+    <section id="client-reviews" class="client-reviews">
+        <div class="container">
+            <h2 class="section-title">Share Your Experience</h2>
+            <p class="section-subtitle">Have you visited an escape room? Share your review with fellow enthusiasts!</p>
+            
+            <!-- User Manual Section -->
+            <div class="user-manual-section">
+                <div class="manual-banner">
+                    <div class="manual-content-wrapper">
+                        <div class="manual-text">
+                            <h3 class="manual-title">
+                                <i class="fas fa-file-pdf manual-icon"></i>
+                                Need Help Writing Reviews?
+                            </h3>
+                            <p class="manual-description">Download our comprehensive guide with tips for writing helpful escape room reviews</p>
+                        </div>
+                        <a href="Client Review Guide.pdf" class="manual-download-btn" download>
+                            <i class="fas fa-download"></i>
+                            Download Guide
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add Review Form -->
+            <div class="add-review-form-container">
+                <button id="toggle-review-form" class="toggle-form-btn">
+                    <i class="fas fa-plus"></i>
+                    Add Your Review
+                </button>
+                
+                <form id="client-review-form" class="client-review-form" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="review-name">Your Name *</label>
+                            <input type="text" id="review-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-email">Email (optional)</label>
+                            <input type="email" id="review-email" name="email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="review-room-name">Escape Room Name *</label>
+                            <input type="text" id="review-room-name" name="roomName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-location">Location *</label>
+                            <input type="text" id="review-location" name="location" required placeholder="e.g., London, UK">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="review-category">Category</label>
+                            <select id="review-category" name="category">
+                                <option value="horror">Horror</option>
+                                <option value="mystery">Mystery</option>
+                                <option value="adventure">Adventure</option>
+                                <option value="puzzle">Puzzle</option>
+                                <option value="sci-fi">Sci-Fi</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-rating">Rating *</label>
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="rating" value="5">
+                                <label for="star5" title="5 stars"><i class="fas fa-star"></i></label>
+                                <input type="radio" id="star4" name="rating" value="4">
+                                <label for="star4" title="4 stars"><i class="fas fa-star"></i></label>
+                                <input type="radio" id="star3" name="rating" value="3">
+                                <label for="star3" title="3 stars"><i class="fas fa-star"></i></label>
+                                <input type="radio" id="star2" name="rating" value="2">
+                                <label for="star2" title="2 stars"><i class="fas fa-star"></i></label>
+                                <input type="radio" id="star1" name="rating" value="1" required>
+                                <label for="star1" title="1 star"><i class="fas fa-star"></i></label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="review-text">Your Review *</label>
+                        <textarea id="review-text" name="reviewText" rows="5" required placeholder="Share your experience, what you liked, what could be improved..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Review
+                        </button>
+                        <button type="button" id="cancel-review" class="cancel-btn">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Client Reviews Display -->
+            <div class="client-reviews-display">
+                <h3 class="client-reviews-title">Community Reviews</h3>
+                <div id="client-reviews-list" class="client-reviews-list">
+                    <!-- Client reviews will be dynamically inserted here -->
+                    <div class="no-reviews-message">
+                        <i class="fas fa-comments"></i>
+                        <p>No community reviews yet. Be the first to share your experience!</p>
                     </div>
                 </div>
             </div>
